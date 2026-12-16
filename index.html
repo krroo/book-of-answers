@@ -212,7 +212,8 @@
   function prepare() { target = pickIndex(); prepared = true; }
 
   // ── 소리: 진짜 녹음 10개(CC0, StarNinjas)를 무작위로 재생. 못 불러오면 소리 없이 진동만 ──
-  let ac, lastTick = 0, muted = false;
+  // 소리 임시 비활성화: 다시 켜려면 muted 를 false 로
+  let ac, lastTick = 0, muted = true;
   const flips = []; let loadingSnd = false;
   function ensureAudio() {
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); loadSounds(); } catch {}
