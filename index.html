@@ -125,10 +125,6 @@
   .tp p { margin: 0; font-size: clamp(9px, calc(var(--W) * .066), 19px); line-height: 1.75; font-weight: 600; }
   .tp p + p { margin-top: .5em; }
   .tp .tpmark { color: var(--gold-soft); font-size: clamp(16px, calc(var(--W) * .09), 24px); }
-
-  .snd { position: fixed; top: 14px; right: 14px; z-index: 5; width: 40px; height: 40px; border-radius: 50%;
-    border: 1px solid #b99a5066; background: #0006; color: var(--gold); font-size: 16px; cursor: pointer; }
-  .snd:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .again {
     padding: 12px 26px; border-radius: 999px; border: 1px solid var(--gold-soft);
     background: transparent; color: var(--gold); font: inherit; font-size: 15px; letter-spacing: .15em;
@@ -145,7 +141,6 @@
 </head>
 <body>
 <div class="stars"></div>
-<button class="snd" id="snd" type="button" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
 
 <div class="stage" id="stage">
   <div class="book" id="book">
@@ -218,7 +213,6 @@
 
   // ── 소리: 진짜 녹음 10개(CC0, StarNinjas)를 무작위로 재생. 못 불러오면 소리 없이 진동만 ──
   let ac, lastTick = 0, muted = false;
-  try { muted = localStorage.getItem('boa_mute') === '1'; } catch {}
   const flips = []; let loadingSnd = false;
   function ensureAudio() {
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); loadSounds(); } catch {}
@@ -448,14 +442,7 @@
   stage.addEventListener('pointercancel', () => { if (dragging) { dragging = false; release(0); } });
 
   again.addEventListener('click', askAgain);
-  const sndBtn = document.getElementById('snd');
-  const syncSnd = () => { sndBtn.textContent = muted ? '🔇' : '🔊'; };
-  sndBtn.addEventListener('pointerdown', e => e.stopPropagation());
-  sndBtn.addEventListener('click', () => {
-    muted = !muted; try { localStorage.setItem('boa_mute', muted ? '1' : '0'); } catch {}
-    syncSnd(); if (!muted) { ensureAudio(); playFlip(.7, .6, 1); }
-  });
-  syncSnd();
+
   window.addEventListener('keydown', e => {
     if (e.key === ' ' || e.key === 'Enter') { if (!isOpen && !dragging) openBook(null); else if (again.classList.contains('show')) askAgain(); }
   });

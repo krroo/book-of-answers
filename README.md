@@ -22,4 +22,4 @@
 ## 배포 (GitHub Pages)
 
 저장소 Settings → Pages → Branch `main` / `(root)`.
-앱 코드나 `answers.js`를 고치면 `sw.js`의 `CACHE` 이름(`book-of-answers-v3`)의 숫자를 올려 주세요. 안 올리면 이미 설치한 기기에 새 버전이 늦게 반영될 수 있습니다.
+앱 코드나 `answers.js`를 고치면 `sw.js`의 `CACHE` 이름(`book-of-answers-v4`)의 숫자를 올려 주세요. 안 올리면 이미 설치한 기기에 새 버전이 늦게 반영될 수 있습니다.

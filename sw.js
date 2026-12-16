@@ -1,5 +1,5 @@
 // 앱 셸 오프라인 캐시. 앱 코드나 답변(answers.js)을 고치면 CACHE 이름의 숫자를 올려 주세요.
-const CACHE = 'book-of-answers-v3';
+const CACHE = 'book-of-answers-v4';
 const ASSETS = [
   './', './index.html', './answers.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
